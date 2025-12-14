@@ -436,47 +436,73 @@ def show_role_distribution(stats):
 
 # Incident Investigation Page
 def show_incident_investigation():
-    st.markdown("## Incident Investigation")
-    st.markdown("Analyze TOR paths for incident investigation")
+    st.markdown("## 🔍 Incident Investigation")
+    st.markdown("Analyze TOR paths for incident investigation with advanced correlation")
+    
+    # Info box
+    st.info("💡 **Tip:** Use IP address 192.168.0.0 for testing with sample data")
     
     with st.form("incident_form"):
-        st.markdown("### Incident Details")
+        st.markdown("### 📋 Incident Details")
         
         col1, col2 = st.columns(2)
         
         with col1:
             incident_date = st.date_input(
                 "Incident Date",
-                value=datetime.now().date()
+                value=datetime.now().date(),
+                help="Select the date when the incident occurred"
             )
             incident_time = st.time_input(
                 "Incident Time",
-                value=datetime.now().time()
+                value=datetime.now().time(),
+                help="Select the time when the incident occurred"
             )
         
         with col2:
             identifier_type = st.selectbox(
                 "Identifier Type",
-                ["fingerprint", "ip", "nickname"]
+                ["ip", "fingerprint", "nickname"],
+                help="Type of identifier you're using"
             )
             exit_node = st.text_input(
                 "Exit Node Identifier",
-                placeholder="Enter fingerprint, IP, or nickname"
+                placeholder="e.g., 192.168.0.0 or relay fingerprint",
+                help="Enter the exit node IP, fingerprint, or nickname"
             )
         
-        submit = st.form_submit_button("Run Trace Analysis", use_container_width=True)
+        submit = st.form_submit_button("🔎 Run Trace Analysis", use_container_width=True)
     
-    if submit and exit_node:
-        incident_timestamp = datetime.combine(incident_date, incident_time)
-        
-        with st.spinner("Analyzing TOR paths... This may take a moment."):
-            result = run_trace_analysis(incident_timestamp, exit_node, identifier_type)
-        
-        if result and result.get('success'):
-            st.success(f"Analysis complete! Found {result['total_paths_analyzed']} possible paths")
-            show_trace_results(result)
-        elif result:
-            st.error(f"Analysis failed: {result.get('error', 'Unknown error')}")
+    if submit:
+        if not exit_node:
+            st.error("❌ Please enter an exit node identifier")
+        else:
+            incident_timestamp = datetime.combine(incident_date, incident_time)
+            
+            with st.spinner("🔄 Analyzing TOR paths... This may take a moment."):
+                result = run_trace_analysis(incident_timestamp, exit_node, identifier_type)
+            
+            if result and result.get('success'):
+                st.success(f"✅ Analysis complete! Found {result['total_paths_analyzed']} possible paths")
+                show_trace_results(result)
+            elif result and result.get('error'):
+                error_msg = result.get('error', 'Unknown error')
+                
+                # Enhanced error messages
+                if 'No relay data available' in error_msg:
+                    st.error("❌ No relay data available in database")
+                    st.warning("⚠️ **Solution:** Run `python add_sample_data.py` to populate the database with 100 sample relays")
+                    with st.expander("📖 How to fix this"):
+                        st.code("python add_sample_data.py", language="bash")
+                        st.markdown("This will add 100 sample TOR relays to your database for testing.")
+                elif 'not found' in error_msg.lower():
+                    st.error(f"❌ Exit node '{exit_node}' not found in database")
+                    st.info("💡 Try using a sample IP like: 192.168.0.0")
+                else:
+                    st.error(f"❌ Analysis failed: {error_msg}")
+            else:
+                st.error("❌ Analysis failed: No response from server")
+                st.warning("⚠️ Check if the API server is running on port 8000")
 
 
 def show_trace_results(result):
@@ -518,6 +544,8 @@ def show_trace_results(result):
                 st.markdown("**Guard Node**")
                 guard = path['guard_node']
                 st.write(f"- Nickname: {guard['nickname']}")
+                if 'contact' in guard and guard['contact']:
+                    st.write(f"- Owner: {guard['contact']}")
                 st.write(f"- Country: {guard['country']}")
                 st.write(f"- Bandwidth: {guard['bandwidth']:,} bytes/s")
                 st.write(f"- Uptime: {guard['uptime'] / 3600:.1f} hours")
@@ -526,6 +554,8 @@ def show_trace_results(result):
                 st.markdown("**Middle Node**")
                 middle = path['middle_node']
                 st.write(f"- Nickname: {middle['nickname']}")
+                if 'contact' in middle and middle['contact']:
+                    st.write(f"- Owner: {middle['contact']}")
                 st.write(f"- Country: {middle['country']}")
                 st.write(f"- Bandwidth: {middle['bandwidth']:,} bytes/s")
                 st.write(f"- Uptime: {middle['uptime'] / 3600:.1f} hours")

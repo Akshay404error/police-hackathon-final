@@ -399,5 +399,189 @@
     "details": {
       "page": "main"
     }
+  },
+  {
+    "timestamp": "2025-12-14T15:57:08.381084",
+    "username": "Akshay",
+    "action": "login_success",
+    "details": {
+      "method": "password_and_face"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T15:57:08.438987",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T15:57:14.002510",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T15:57:22.464048",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:15:43.975850",
+    "username": "Akshay",
+    "action": "login_success",
+    "details": {
+      "method": "password_and_face"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:15:44.027865",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:16:12.598094",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:16:27.945003",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:18:52.114322",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:26:47.426442",
+    "username": "Akshay",
+    "action": "login_success",
+    "details": {
+      "method": "password_and_face"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:26:47.479560",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:26:57.922479",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:27:39.486865",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:29:39.611621",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:30:22.298439",
+    "username": "Akshay",
+    "action": "login_success",
+    "details": {
+      "method": "password_and_face"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:30:22.403705",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:30:32.517604",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:30:39.953339",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:31:30.608284",
+    "username": "Akshay",
+    "action": "login_success",
+    "details": {
+      "method": "password_and_face"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:31:30.677156",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:31:35.964421",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:31:51.324748",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T18:48:21.991396",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
   }
 ]
