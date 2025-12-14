@@ -1,0 +1,59 @@
+[
+  {
+    "timestamp": "2025-12-14T13:34:12.368968",
+    "username": "Akshay",
+    "action": "account_created",
+    "details": {
+      "email": "akshay2005air@gmail.com",
+      "full_name": "Akshay D"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T13:34:31.954085",
+    "username": "Akshay",
+    "action": "login_success",
+    "details": {
+      "method": "password_and_face"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T13:34:32.014589",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T13:34:32.652048",
+    "username": "Akshay",
+    "action": "view_change",
+    "details": {
+      "view": "Overview"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T13:39:18.134469",
+    "username": "Akshay",
+    "action": "login_success",
+    "details": {
+      "method": "password_and_face"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T13:39:18.205726",
+    "username": "Akshay",
+    "action": "dashboard_access",
+    "details": {
+      "page": "main"
+    }
+  },
+  {
+    "timestamp": "2025-12-14T13:39:18.227792",
+    "username": "Akshay",
+    "action": "view_change",
+    "details": {
+      "view": "Overview"
+    }
+  }
+]
