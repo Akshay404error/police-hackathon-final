@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KANDARI | Network Attribution System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #141b35;
+            --bg-card: #1a2247;
+            --accent-primary: #00d4ff;
+            --accent-secondary: #0099cc;
+            --accent-glow: #00e5ff;
+            --text-primary: #ffffff;
+            --text-secondary: #b0d4ff;
+            --text-muted: #6b7c99;
+            --success: #00ff88;
+            --danger: #ff4757;
+            --border: #2a3f5f;
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 153, 204, 0.1) 0%, transparent 50%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, rgba(20, 27, 53, 0.8) 0%, rgba(26, 34, 71, 0.6) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-glow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(180deg, rgba(10, 14, 39, 0.95) 0%, rgba(10, 14, 39, 0.8) 100%);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            padding: 15px 40px;
+            margin-bottom: 30px;
+            border-radius: 0 0 12px 12px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent-primary);
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateX(4px);
+        }
+
+        nav a.active {
+            color: var(--accent-primary);
+            background: rgba(0, 212, 255, 0.2);
+            border-bottom: 2px solid var(--accent-primary);
+        }
+
+        /* Alert Cards */
+        .alerts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .alert-card {
+            background: linear-gradient(135deg, rgba(26, 34, 71, 0.4) 0%, rgba(20, 27, 53, 0.2) 100%);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 71, 87, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+        }
+
+        .alert-card:nth-child(1) { animation-delay: 0.1s; }
+        .alert-card:nth-child(2) { animation-delay: 0.2s; }
+        .alert-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-card:hover {
+            border-color: var(--danger);
+            box-shadow: 0 10px 40px rgba(255, 71, 87, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .alert-card h3 {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 12px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .alert-card p {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .alert-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, var(--danger) 0%, rgba(255, 71, 87, 0.7) 100%);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85em;
+            margin-top: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, rgba(20, 27, 53, 0.6) 0%, rgba(10, 14, 39, 0.8) 100%);
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px 12px 0 0;
+            padding: 40px;
+            margin-top: 50px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95em;
+        }
+
+        footer strong {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .alerts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>KANDARI Security Alerts</h1>
+            <p style="color: var(--text-secondary);">Real-time monitoring of suspicious Tor network activity</p>
+        </div>
+
+        <nav>
+            <a href="/" style="color: var(--text-secondary);">Dashboard</a>
+            <a href="/map" style="color: var(--text-secondary);">Map</a>
+            <a href="/alerts" style="color: var(--accent-primary); font-weight: 700;">Alerts</a>
+            <a href="/batch_upload" style="color: var(--text-secondary);">Batch Upload</a>
+            <a href="/metrics" style="color: var(--text-secondary);">Metrics</a>
+        </nav>
+
+        <div class="alerts-grid">
+            {% for alert in alerts %}
+            <div class="alert-card">
+                <h3>🚨 Alert #{loop.index}}</h3>
+                <p><strong>Timestamp:</strong> {{ alert.timestamp }}</p>
+                <p><strong>Source IP:</strong> {{ alert.source_ip }}</p>
+                <p><strong>Detected Guards:</strong> {{ alert.guards|length }}</p>
+                {% for guard in alert.guards %}
+                <div class="alert-badge">{{ guard.nickname }} - {{ guard.confidence }}% confident</div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+
+            {% if not alerts %}
+            <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                <p style="font-size: 1.2em; color: var(--text-muted);">✓ No active alerts at this time</p>
+                <p style="color: var(--text-muted); margin-top: 10px;">System is monitoring network traffic</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <footer>
+            <p><strong>KANDARI v1.0</strong> | Network Attribution System</p>
+            <p>© 2025 Authorized Security System Only</p>
+        </footer>
+    </div>
+</body>
+
+</html>

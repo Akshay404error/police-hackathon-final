@@ -1,0 +1,92 @@
+{
+  "20.189.173.13": {
+    "ip": "20.189.173.13",
+    "lat": 37.783,
+    "lon": -122.417,
+    "country": "United States",
+    "country_code": "US",
+    "city": "San Francisco",
+    "region": "California",
+    "isp": "Microsoft Corporation"
+  },
+  "185.220.101.1": {
+    "ip": "185.220.101.1",
+    "lat": 52.6171,
+    "lon": 13.1207,
+    "country": "Germany",
+    "country_code": "DE",
+    "city": "Brandenburg",
+    "region": "Brandenburg",
+    "isp": "Stiftung Erneuerbare Freiheit"
+  },
+  "185.220.100.1": {
+    "ip": "185.220.100.1",
+    "lat": 50.0263,
+    "lon": 10.5157,
+    "country": "Germany",
+    "country_code": "DE",
+    "city": "Ha\u00dffurt",
+    "region": "Bavaria",
+    "isp": "F3 Netze e.V."
+  },
+  "45.33.32.1": {
+    "ip": "45.33.32.1",
+    "lat": 37.5625,
+    "lon": -122.0004,
+    "country": "United States",
+    "country_code": "US",
+    "city": "Fremont",
+    "region": "California",
+    "isp": "Akamai Technologies, Inc."
+  },
+  "185.220.102.1": {
+    "ip": "185.220.102.1",
+    "lat": 51.059,
+    "lon": 13.7503,
+    "country": "Germany",
+    "country_code": "DE",
+    "city": "Dresden",
+    "region": "Saxony",
+    "isp": "Stiftung Erneuerbare Freiheit"
+  },
+  "185.220.100.2": {
+    "ip": "185.220.100.2",
+    "lat": 50.0263,
+    "lon": 10.5157,
+    "country": "Germany",
+    "country_code": "DE",
+    "city": "Ha\u00dffurt",
+    "region": "Bavaria",
+    "isp": "F3 Netze e.V."
+  },
+  "208.67.222.222": {
+    "ip": "208.67.222.222",
+    "lat": 37.7642,
+    "lon": -122.3993,
+    "country": "United States",
+    "country_code": "US",
+    "city": "San Francisco",
+    "region": "California",
+    "isp": "Cisco OpenDNS, LLC"
+  },
+  "8.8.8.8": {
+    "ip": "8.8.8.8",
+    "lat": 39.03,
+    "lon": -77.5,
+    "country": "United States",
+    "country_code": "US",
+    "city": "Ashburn",
+    "region": "Virginia",
+    "isp": "Google LLC"
+  },
+  "1.1.1.1": {
+    "ip": "1.1.1.1",
+    "lat": 22.3193,
+    "lon": 114.1693,
+    "country": "Hong Kong",
+    "country_code": "HK",
+    "city": "Hong Kong",
+    "region": "Central and Western District",
+    "isp": "Cloudflare, Inc"
+  }
+}

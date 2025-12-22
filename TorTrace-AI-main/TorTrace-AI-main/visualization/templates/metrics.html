@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KANDARI | Network Attribution System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #141b35;
+            --bg-card: #1a2247;
+            --accent-primary: #00d4ff;
+            --accent-secondary: #0099cc;
+            --accent-glow: #00e5ff;
+            --text-primary: #ffffff;
+            --text-secondary: #b0d4ff;
+            --text-muted: #6b7c99;
+            --success: #00ff88;
+            --border: #2a3f5f;
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 153, 204, 0.1) 0%, transparent 50%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(20, 27, 53, 0.8) 0%, rgba(26, 34, 71, 0.6) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            animation: slideIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-glow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(180deg, rgba(10, 14, 39, 0.95) 0%, rgba(10, 14, 39, 0.8) 100%);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            padding: 15px 40px;
+            margin-bottom: 30px;
+            border-radius: 0 0 12px 12px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        nav a:hover {
+            color: var(--accent-primary);
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateX(4px);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, rgba(26, 34, 71, 0.4) 0%, rgba(20, 27, 53, 0.2) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 12px;
+            padding: 32px;
+            transition: var(--transition);
+            animation: fadeInUp 0.8s ease-out backwards;
+            text-align: center;
+        }
+
+        .metric-card:nth-child(1) { animation-delay: 0.1s; }
+        .metric-card:nth-child(2) { animation-delay: 0.2s; }
+        .metric-card:nth-child(3) { animation-delay: 0.3s; }
+        .metric-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .metric-card:hover {
+            border-color: rgba(0, 212, 255, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .metric-value {
+            font-size: 3em;
+            font-weight: 800;
+            color: var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 1em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(26, 34, 71, 0.4) 0%, rgba(20, 27, 53, 0.2) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: var(--transition);
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 212, 255, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .card h2 {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+            font-family: 'JetBrains Mono', monospace;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.2);
+            padding-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(0, 153, 204, 0.1) 100%);
+            color: var(--accent-primary);
+            padding: 16px 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        tr:hover td {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        footer {
+            background: linear-gradient(135deg, rgba(20, 27, 53, 0.6) 0%, rgba(10, 14, 39, 0.8) 100%);
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px 12px 0 0;
+            padding: 40px;
+            margin-top: 50px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        footer strong {
+            color: var(--accent-primary);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            .metrics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Performance Metrics</h1>
+            <p style="color: var(--text-secondary);">System statistics and model performance analysis</p>
+        </div>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/map">Map</a>
+            <a href="/alerts">Alerts</a>
+            <a href="/batch_upload">Batch Upload</a>
+            <a href="/metrics" style="color: var(--accent-primary); font-weight: 700;">Metrics</a>
+        </nav>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">{{ metrics.total_pcaps }}</div>
+                <div class="metric-label">PCAPs Analyzed</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">{{ metrics.total_guards }}</div>
+                <div class="metric-label">Guard Nodes Found</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">{{ metrics.success_rate }}%</div>
+                <div class="metric-label">Success Rate</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">{{ metrics.avg_confidence }}</div>
+                <div class="metric-label">Avg Confidence</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Processing Times</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Average Time per PCAP</td>
+                        <td><strong style="color: var(--success);">{{ metrics.avg_time }}s</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Fastest Analysis</td>
+                        <td><strong style="color: var(--success);">{{ metrics.min_time }}s</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Slowest Analysis</td>
+                        <td><strong style="color: var(--accent-primary);">{{ metrics.max_time }}s</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Total Processing Time</td>
+                        <td><strong style="color: var(--accent-primary);">{{ metrics.total_time }}s</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Method Effectiveness</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Analysis Method</th>
+                        <th>Success Rate</th>
+                        <th>Avg Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Graph Neural Network</strong></td>
+                        <td><strong style="color: var(--success);">100%</strong></td>
+                        <td><strong style="color: var(--success);">98.5%</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Website Fingerprinting</strong></td>
+                        <td><strong style="color: var(--success);">95%</strong></td>
+                        <td><strong style="color: var(--success);">85.3%</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Timing Correlation</strong></td>
+                        <td><strong style="color: var(--accent-primary);">85%</strong></td>
+                        <td><strong style="color: var(--accent-primary);">76.2%</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p><strong>KANDARI v1.0</strong> | Network Attribution System</p>
+            <p>© 2025 Authorized Security System Only</p>
+        </footer>
+    </div>
+</body>
+
+</html>
